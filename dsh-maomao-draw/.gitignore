@@ -1,0 +1,21 @@
+node_modules/
+node_modules/.package-lock.json
+
+# generated pictures
+*.png
+*.jpg
+*.jpeg
+*.webp
+drawings/
+maomao-draw/
+
+# secrets and local env
+.env
+.moss.env
+*.key
+*.token
+
+# noise
+.DS_Store
+Thumbs.db
+*.log

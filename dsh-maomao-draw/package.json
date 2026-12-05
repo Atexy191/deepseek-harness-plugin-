@@ -1,0 +1,42 @@
+{
+  "name": "dsh-maomao-draw",
+  "version": "0.1.1",
+  "description": "DeepSeek Harness plugin that adds a draw_image tool backed by MOSS text-to-image; the picture is downloaded to disk and the path is returned.",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "verify-path.mjs",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "cordis",
+    "text-to-image",
+    "image-generation"
+  ],
+  "license": "MIT",
+  "author": "dsh-maomao-draw contributors",
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

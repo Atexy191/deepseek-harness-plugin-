@@ -1,0 +1,16 @@
+# Inserts the draw_image tool into this profile's composition.
+#
+# Every config key is optional; the defaults are portable:
+#   model    : moss-image-sft-1.0
+#   outDir   : ~/maomao-draw
+#   envFile  : ~/.moss.env            (read for a MOSS_API_KEY=... line)
+#   apiKey   : set it here instead of envFile if you prefer
+#
+# Example with everything spelled out:
+#   config:
+#     model: moss-image-sft-1.0
+#     outDir: /home/you/pictures
+#     envFile: /home/you/.moss.env
+- insert:
+    - id: maomao-draw
+      name: dsh-maomao-draw

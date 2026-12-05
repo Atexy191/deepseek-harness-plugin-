@@ -59,10 +59,34 @@ outcome=error      真出事了，看 last.error
 | [dsh-qq-brain](https://github.com/Atexy191/deepseek-harness-plugin-/releases/tag/QQ%E6%8E%A5%E7%AE%A1) | 把 QQ 消息接进 DSH 会话：同一人格、记忆、模型与工具 | 已发布 |
 | dsh-model-fallback | 选 1~3 个模型组成降级链，前一个失败自动换下一个 | 准备中 |
 | dsh-cat-theme | 「墨与金」界面主题：暖墨底 + 金色强调，只改配色不动状态色 | 准备中 |
+| [dsh-maomao-draw](./dsh-maomao-draw) | 0.1.1：给每个 agent 一个 `draw_image` 工具，一段文字描述 → 图片直接落盘。接 **MOSS 开放平台**（控制台 `platform.moss.cn`，请求端点 `api.mosi.cn`）；参数收窄、路径校验、不跟着返回的链接乱跑 | 已发布 |
 
 每个插件是一个独立的 bundle，装进 DSH 的 profile 就能用，互不依赖。
 
 `joint-memory` 例外一点：它的核心不依赖 DSH，DSH 只是第一个适配器。所以它同时给人和 AI 各留了一份文档——人看 `README.md`，AI 看 `GUIDE.md`。
+
+## 画图插件：dsh-maomao-draw v0.1.1
+
+给每个 agent 一个 `draw_image` 工具：给一段文字描述，它把图画出来存到硬盘上，返回文件路径。
+
+**它接的是 [MOSS 开放平台](https://platform.moss.cn) 的文生图。**
+
+- 平台控制台：**https://platform.moss.cn**——注册账号、创建 API Key、看接口文档、在 Playground 试模型、查积分余额，都在这儿
+- 实际请求的端点：**`POST https://api.mosi.cn/v1/images/generations`**
+- 模型：`moss-image-sft-1.0`（另有 `moss-image-base-1.0`）
+- 鉴权：`Authorization: Bearer $MOSS_API_KEY`，key 在 `platform.moss.cn` 控制台创建
+
+> **两个域名不是一回事**：`platform.moss.cn` 是控制台页面，`api.mosi.cn` 才是接口地址。照着控制台域名去 POST 是调不通的。
+
+几件代码里已经处理掉、但用的人该知道的事：
+
+- `n` 只支持 1，一次出一张；
+- `response_format` 只支持 `url`，而返回的链接约 24 小时过期——所以插件拿到就下载落盘，不把链接交给模型；
+- 关水印用 `output_watermark: { enabled: false }`；
+- 尺寸每边 256~2048、且必须是 16 的倍数，总像素不超过 2,097,152；
+- `out` 只允许落在配置的图片目录里，越界直接报错（`verify-path.mjs` 是这条的独立校验）。
+
+安装：把 `dsh-maomao-draw/` 整个目录当成一个 bundle 装进 DSH 的 profile，在插件总线里启用即可；或者从 [Releases](https://github.com/Atexy191/deepseek-harness-plugin-/releases) 下 `dsh-maomao-draw-0.1.1.zip`，解开就是根目录。
 
 ## 安装
 
