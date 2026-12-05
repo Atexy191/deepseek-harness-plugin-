@@ -1,0 +1,38 @@
+{
+  "name": "dsh-maomao-draw",
+  "version": "0.4.1",
+  "private": true,
+  "type": "module",
+  "description": "猫的画笔：draw_image 工具 + Web 面板 + MCP stdio 转接层（全零依赖），接 MOSS 开放平台文生图，画完直接落到硬盘上。",
+  "exports": {
+    ".": "./index.js",
+    "./lib/draw-core.mjs": "./lib/draw-core.mjs",
+    "./mcp/serve.mjs": "./mcp/serve.mjs",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "draw-panel.js",
+    "lib/draw-core.mjs",
+    "mcp/serve.mjs",
+    "mcp/README.md",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "license": "MIT",
+  "author": "猫猫 (YumeNoNaka)",
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

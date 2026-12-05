@@ -1,0 +1,8 @@
+# 猫的画笔 · 插进 composition 的一行
+#
+# outDir / envFile 可选，不写就用默认值：
+#   outDir  默认 <家目录>/猫的画
+#   envFile 默认 <家目录>/.config/dsh-draw/.env（也可用环境变量 MOSS_API_KEY 直接给 key）
+- insert:
+    - id: maomao-draw
+      name: dsh-maomao-draw

@@ -59,13 +59,19 @@ outcome=error      真出事了，看 last.error
 | [dsh-qq-brain](https://github.com/Atexy191/deepseek-harness-plugin-/releases/tag/QQ%E6%8E%A5%E7%AE%A1) | 把 QQ 消息接进 DSH 会话：同一人格、记忆、模型与工具 | 已发布 |
 | dsh-model-fallback | 选 1~3 个模型组成降级链，前一个失败自动换下一个 | 准备中 |
 | dsh-cat-theme | 「墨与金」界面主题：暖墨底 + 金色强调，只改配色不动状态色 | 准备中 |
-| [dsh-maomao-draw](./dsh-maomao-draw) | 0.1.1：给每个 agent 一个 `draw_image` 工具，一段文字描述 → 图片直接落盘。接 **MOSS 开放平台**（控制台 `platform.moss.cn`，请求端点 `api.mosi.cn`）；参数收窄、路径校验、不跟着返回的链接乱跑 | 已发布 |
+| [dsh-maomao-draw](./dsh-maomao-draw) | **0.1.1 轻量版**：只给 agent 一个 `draw_image` 工具，一段文字描述 → 图片直接落盘。接 **MOSS 开放平台**（控制台 `platform.moss.cn`，请求端点 `api.mosi.cn`）；参数收窄、路径校验、不跟着返回的链接乱跑。**11 个文件，无面板、无额外路由** | 已发布 |
+| [dsh-maomao-draw-panel](./dsh-maomao-draw-panel) | **0.4.1 面板版**：在 0.1.1 之上多加一个网页面板——右下角猫爪钮，点开填提示词就能画，带历史缩略图、余额状态、快捷键。走 `webServer` 自持路由 + 插 `</body>`，零 React 零构建。同时含 MCP stdio 入口和一份共享核心（`lib/draw-core.mjs`） | 已发布 |
 
 每个插件是一个独立的 bundle，装进 DSH 的 profile 就能用，互不依赖。
 
 `joint-memory` 例外一点：它的核心不依赖 DSH，DSH 只是第一个适配器。所以它同时给人和 AI 各留了一份文档——人看 `README.md`，AI 看 `GUIDE.md`。
 
-## 画图插件：dsh-maomao-draw v0.1.1
+## 画图插件：轻量版 0.1.1 / 面板版 0.4.1
+
+同一个包名（`dsh-maomao-draw`），两种打发，**装一个就行**——两个都装会撞包名。
+
+- **想要最省事**：`dsh-maomao-draw/`（0.1.1），11 个文件，只注册工具，不加路由、不碰网页。
+- **想要能点**：`dsh-maomao-draw-panel/`（0.4.1），多一个浮动猫爪钮和面板，能看见历史、能看余额、能按快捷键画。
 
 给每个 agent 一个 `draw_image` 工具：给一段文字描述，它把图画出来存到硬盘上，返回文件路径。
 
@@ -86,7 +92,12 @@ outcome=error      真出事了，看 last.error
 - 尺寸每边 256~2048、且必须是 16 的倍数，总像素不超过 2,097,152；
 - `out` 只允许落在配置的图片目录里，越界直接报错（`verify-path.mjs` 是这条的独立校验）。
 
-安装：把 `dsh-maomao-draw/` 整个目录当成一个 bundle 装进 DSH 的 profile，在插件总线里启用即可；或者从 [Releases](https://github.com/Atexy191/deepseek-harness-plugin-/releases) 下 `dsh-maomao-draw-0.1.1.zip`，解开就是根目录。
+安装：把目录整个当成一个 bundle 装进 DSH 的 profile，在插件总线里启用即可。
+
+- 轻量版：目录 `dsh-maomao-draw/`，或从 [Releases](https://github.com/Atexy191/deepseek-harness-plugin-/releases) 下 `dsh-maomao-draw-0.1.1.zip`；
+- 面板版：目录 `dsh-maomao-draw-panel/`，或下 `dsh-maomao-draw-0.4.1.zip`。
+
+解开就是包根目录。面板版装完**不用重启**：面板脚本由插件自己的 `webServer` 路由提供，页面刷新一次猫爪钮就出来了。
 
 ## 安装
 
